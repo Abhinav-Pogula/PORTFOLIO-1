@@ -1,0 +1,322 @@
+/* ==========================================================================
+   sections.css
+   Styles that belong to one section only, in page order:
+   hero → about → skills → projects → hackathons → leadership → education → contact
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+
+.hero { display: flex; align-items: center; padding: 92px 0 72px; }
+.hero .bg img { object-position: center 40%; }
+
+/* Canvas for the floating embers (js/modules/embers.js) */
+.embers {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.kicker {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 10px;
+  font: 400 clamp(16px, 1.6vw, 20px)/1 var(--type);
+  color: var(--ember);
+  letter-spacing: .08em;
+}
+
+/* The big name sits behind the portrait (z-index 1 vs 2) so the photo overlaps it */
+.hero-name {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(56px, 11vw, 168px);
+  font-weight: 900;
+  line-height: .9;
+  white-space: nowrap;
+  color: var(--bone);
+  text-shadow: 0 4px 40px rgba(0, 0, 0, .6);
+}
+
+/* Portrait. The negative top margin pulls it up over the name. */
+.avatar {
+  position: relative;
+  z-index: 2;
+  width: min(640px, 100%);
+  height: 560px;
+  margin-top: calc(-1 * clamp(80px, 9vw, 150px));
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+}
+
+/* The figure keeps the photo's aspect ratio (768 × 891) so the eyelid
+   positions below always line up with the eyes, at any size. */
+.avatar-figure {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 768 / 891;
+  transform: translateX(-50%);
+  filter: saturate(.92) contrast(1.04) drop-shadow(0 0 40px rgba(0, 0, 0, .55));
+  /* Three masks combined: fade out the bottom, fade out the left/right edges,
+     but keep the top half solid so the head never fades. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0, #000 62%, transparent 92%),
+    linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, #000 0, #000 50%, transparent 50%);
+          mask-image:
+    linear-gradient(to bottom, #000 0, #000 62%, transparent 92%),
+    linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, #000 0, #000 50%, transparent 50%);
+  -webkit-mask-composite: source-in, source-over;
+          mask-composite: intersect, add;
+}
+
+.avatar-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* Eyelids. Each lid is a small oval painted with a slice of the same
+   portrait (taken from just above the eye) and scaled to 0 height.
+   The blink animation briefly scales it to full height, covering the eye.
+   Numbers are pixel positions on a 896 × 1040 reference, written as
+   percentages so they scale with the photo. */
+.lid {
+  position: absolute;
+  width: calc(76 / 896 * 100%);
+  height: calc(34 / 1040 * 100%);
+  border-radius: 50% / 60%;
+  background: url(../assets/images/photos/portrait.webp) no-repeat;
+  background-size: calc(896 / 76 * 100%) calc(1040 / 12 * 100%);
+  box-shadow: inset 0 -3px 2px rgba(18, 9, 4, .75);   /* lash line */
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  animation: blink 5.6s infinite;
+}
+.lid-l { left: calc(335 / 896 * 100%); top: calc(398 / 1040 * 100%); background-position: 40.85% 37.74%; }
+.lid-r { left: calc(502 / 896 * 100%); top: calc(396 / 1040 * 100%); background-position: 61.22% 37.35%; }
+
+/* Eyes stay open for ~93% of the cycle, then a quick close-and-open */
+@keyframes blink {
+  0%, 93%, 100% { transform: scaleY(0); }
+  95.5% { transform: scaleY(1); }
+}
+
+/* Text block overlaps the bottom of the portrait */
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  margin-top: -96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.role {
+  margin: 0 0 14px;
+  font: 800 clamp(24px, 2.6vw, 34px)/1 var(--head);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ember);
+}
+
+.hero-skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 0;
+  margin-bottom: 18px;
+  font: 600 18px/1.3 var(--head);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--bone);
+}
+.hero-skills li + li::before { content: "·"; margin: 0 10px; color: var(--ember); }   /* dot between items */
+
+.intro { max-width: 62ch; margin: 0 0 26px; text-shadow: 0 1px 14px rgba(0, 0, 0, .9); }
+
+.hero .btn-row { justify-content: center; }
+.hero .btn:not(.btn-primary) { background: rgba(14, 12, 10, .55); }
+
+.watch-hint {
+  position: absolute;
+  right: var(--pad);
+  bottom: -40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 400 14px var(--type);
+  color: var(--ash);
+}
+.watch-hint span { width: 48px; height: 1px; background: var(--ember); }
+
+/* ---------- About ---------- */
+
+.filecard dl { margin: 0; }
+.filecard dl div {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px dashed var(--line);
+}
+.filecard dl div:first-child { border-top: 0; }
+.filecard dt { font: 400 14px/1.6 var(--type); color: var(--ash); }
+.filecard dd { margin: 0; }
+
+/* ---------- Skills ----------
+   6-column grid: a normal panel spans 2, .half spans 3, .wide spans 4. */
+
+.skills-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+.skills-grid > .panel { grid-column: span 2; }
+.skills-grid > .half  { grid-column: span 3; }
+.skills-grid > .wide  { grid-column: span 4; }
+
+/* ---------- Projects (case files) ---------- */
+
+.casefile { display: flex; align-items: center; }
+
+.case-head { margin: 18px 0 28px; }
+.case-head h3 { margin: 18px 0 10px; font-size: clamp(28px, 3.4vw, 44px); }
+.pitch { max-width: 60ch; margin: 0; font-size: clamp(18px, 1.6vw, 21px); color: var(--bone); }
+
+.case-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+}
+.case-side { display: flex; flex-direction: column; gap: 22px; }
+
+.more { margin-top: 48px; }
+.more-h { margin-bottom: 18px; font-size: 28px; }
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.more-grid p { margin-bottom: 0; color: var(--ash); }
+.more-grid .btn-row { margin-top: 16px; }
+
+/* ---------- Hackathons ---------- */
+
+.record-panel { max-width: 760px; }
+
+/* ---------- Leadership ---------- */
+
+.lead-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+.lead-body h3 { margin: 22px 0 8px; }
+.lead-body .muted { margin-bottom: 20px; font-size: 16px; }
+
+/* ---------- Education ---------- */
+
+.edu-date { margin-bottom: 14px; font: 400 15px var(--type); color: var(--ember); }
+.edu h3 { margin-bottom: 12px; font-size: clamp(26px, 2.6vw, 36px); }
+.edu p:last-child { margin: 0; color: var(--bone); }
+
+/* ---------- Contact ---------- */
+
+.contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; }
+
+.talk { margin-bottom: 24px; font-size: clamp(64px, 10vw, 150px); line-height: .9; }
+.talk span { color: var(--ember); }
+
+.contact-rows { margin: 0; }
+.contact-rows > div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px dashed var(--line);
+}
+.contact-rows > div:first-child { border-top: 0; }
+.contact-rows dt { font: 400 14px var(--type); color: var(--ash); }
+.contact-rows dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  min-width: 0;
+  margin: 0;
+}
+.contact-rows dd a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  overflow-wrap: break-word;   /* long LinkedIn URL wraps instead of overflowing */
+}
+
+.copy-btn.copied { border-color: var(--ember); color: var(--ember-hot); }   /* set by copy-email.js */
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1140px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1024px) {
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-grid > .panel,
+  .skills-grid > .half { grid-column: span 1; }
+  .skills-grid > .wide { grid-column: span 2; }
+}
+
+@media (max-width: 900px) {
+  .hero { min-height: 100svh; padding: 96px 0; }
+  .avatar { height: 480px; }
+  .watch-hint { display: none; }
+
+  .case-body,
+  .more-grid,
+  .lead-panel { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  /* Name on two lines, everything left-aligned */
+  .hero-name { white-space: normal; }
+  .hero-name span { display: block; }
+  .hero-inner { align-items: flex-start; text-align: left; }
+  .hero-copy { align-items: flex-start; margin-top: -70px; }
+  .hero-skills,
+  .hero .btn-row { justify-content: flex-start; }
+  .avatar { align-self: center; width: 100%; height: 400px; margin-top: -40px; }
+
+  .skills-grid { grid-template-columns: minmax(0, 1fr); }
+  .skills-grid > .panel,
+  .skills-grid > .half,
+  .skills-grid > .wide { grid-column: auto; }
+
+  /* Label above value instead of side by side */
+  .filecard dl div,
+  .contact-rows > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lid { animation: none; }
+  .embers { display: none; }
+}

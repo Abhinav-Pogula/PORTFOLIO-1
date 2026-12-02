@@ -1,0 +1,118 @@
+/* ==========================================================================
+   base.css
+   Design tokens (colours, fonts, spacing), a small reset and global type.
+   Everything else builds on the variables defined here.
+   ========================================================================== */
+
+:root {
+  /* Colours — a dark, smoky palette with one warm "ember" accent */
+  --soot: #0E0C0A;                    /* page background */
+  --panel: rgba(23, 19, 15, .82);     /* translucent card background */
+  --line: #33291F;                    /* borders and dividers */
+  --bone: #ECE2CF;                    /* main text */
+  --ash: #AB9F8A;                     /* secondary text */
+  --ember: #E46F2A;                   /* accent */
+  --ember-hot: #FFA45C;               /* accent on hover */
+  --chip: #4A3C2E;                    /* tag borders */
+  --btn-line: #5A4A3A;                /* outline-button borders */
+
+  /* Fonts */
+  --head: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --type: "Special Elite", "Courier New", monospace;   /* typewriter labels */
+
+  /* Horizontal page padding: grows with the viewport, between 20px and 64px */
+  --pad: clamp(20px, 5vw, 64px);
+}
+
+/* ---------- Reset ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;   /* so anchor jumps don't hide headings under the fixed header */
+  background: var(--soot);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--soot);
+  color: var(--bone);
+  font: 400 17px/1.6 var(--body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Added by the mobile menu to stop the page scrolling behind it */
+body.locked { overflow: hidden; }
+
+img { display: block; max-width: 100%; }
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- Typography ---------- */
+
+h1, h2, h3, h4 {
+  font-family: var(--head);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;   /* evens out line lengths in multi-line headings */
+}
+h2 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 900; margin-bottom: 28px; }
+h3 { font-size: clamp(24px, 2.6vw, 40px); }
+h4 { font-size: 22px; margin-bottom: 14px; }
+
+p { margin: 0 0 1em; text-wrap: pretty; }
+
+a {
+  color: var(--bone);
+  text-decoration-color: var(--ember);
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--ember-hot); }
+
+:focus-visible {
+  outline: 2px solid var(--ember-hot);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Accessibility ---------- */
+
+/* "Skip to content" link: off-screen until a keyboard user tabs to it */
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
+  background: var(--ember);
+  color: var(--soot);
+  padding: 10px 16px;
+  font: 800 16px var(--head);
+  text-transform: uppercase;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.skip:focus { top: 12px; color: var(--soot); }
+
+/* ---------- Film grain ----------
+   A fixed SVG noise texture over the whole page. pointer-events: none
+   lets clicks pass straight through it. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  opacity: .06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

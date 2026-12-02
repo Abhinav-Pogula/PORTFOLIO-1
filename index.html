@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pogula Abhinav — Backend &amp; AI Engineer</title>
+  <meta name="description" content="Backend &amp; AI Engineer building Python, FastAPI and LangGraph systems — multi-agent workflows, RAG pipelines and reliable LLM apps.">
+  <meta name="theme-color" content="#0E0C0A">
+
+  <!-- Link previews (LinkedIn, WhatsApp, X).
+       TODO: once deployed, change the image paths to the full URL,
+       e.g. https://your-site.vercel.app/assets/images/og-image.jpg -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pogula Abhinav — Backend &amp; AI Engineer">
+  <meta property="og:description" content="Backend &amp; AI Engineer building Python, FastAPI and LangGraph systems — multi-agent workflows, RAG pipelines and reliable LLM apps.">
+  <meta property="og:image" content="/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pogula Abhinav — Backend &amp; AI Engineer">
+  <meta name="twitter:description" content="Backend &amp; AI Engineer building Python, FastAPI and LangGraph systems — multi-agent workflows, RAG pipelines and reliable LLM apps.">
+  <meta name="twitter:image" content="/assets/images/og-image.jpg">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- The hero background is the first thing on screen, so fetch it early. -->
+  <link rel="preload" as="image" href="assets/images/backgrounds/hero.webp" fetchpriority="high">
+
+  <!-- Fonts: Big Shoulders (headings), Source Serif 4 (body), Special Elite (typewriter labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Special+Elite&display=swap">
+
+  <!-- Styles are split by responsibility; order matters (later files can override earlier ones). -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <!-- Adds a "js" class before first paint so scroll-reveal styles only apply
+       when JavaScript is actually running (content stays visible without JS). -->
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Film-grain overlay across the whole page (pure CSS, see base.css) -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ Header ============ -->
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="P. Abhinav, back to top">P<span>.</span> ABHINAV</a>
+
+    <nav class="nav" aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#record">Hackathons</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Four bars that animate like an equaliser while music plays (js/modules/music.js) -->
+    <button class="music-btn" type="button" aria-pressed="false" aria-label="Play music">
+      <span></span><span></span><span></span><span></span>
+    </button>
+
+    <a class="btn btn-sm btn-primary nav-resume" href="assets/docs/Pogula_Abhinav_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+  </header>
+
+  <!-- Full-screen menu for small screens (js/modules/menu.js) -->
+  <div class="sheet" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <button class="sheet-close" type="button">Close</button>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#record">Hackathons</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-primary" href="assets/docs/Pogula_Abhinav_Resume.pdf" target="_blank" rel="noopener">View résumé</a>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ Hero ============
+         Every section ("chapter") has the same three layers:
+         .bg (photo) → .scrim (darkening gradient) → content. -->
+    <section class="chapter hero" id="top" aria-labelledby="hero-name">
+      <div class="bg" aria-hidden="true">
+        <img src="assets/images/backgrounds/hero.webp" alt="" fetchpriority="high" decoding="async">
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+      <canvas class="embers" aria-hidden="true"></canvas>
+
+      <div class="hero-inner">
+        <p class="kicker">By order of</p>
+        <h1 class="hero-name" id="hero-name"><span>POGULA</span> <span>ABHINAV</span></h1>
+
+        <div class="avatar">
+          <div class="avatar-figure">
+            <img class="avatar-photo" src="assets/images/photos/portrait.webp" alt="Portrait of Pogula Abhinav" width="768" height="891" decoding="async" fetchpriority="high">
+            <!-- Two small eyelid patches that close every few seconds (CSS blink animation) -->
+            <span class="lid lid-l" aria-hidden="true"></span>
+            <span class="lid lid-r" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="role">Backend &amp; AI Engineer</p>
+          <ul class="hero-skills" aria-label="Core skills">
+            <li>Python</li><li>FastAPI</li><li>LangGraph</li><li>LangChain</li><li>RAG</li><li>LLM Agents</li>
+          </ul>
+          <p class="intro">I build Python backends and LLM systems that hold up under pressure: FastAPI services on PostgreSQL, multi-agent workflows in LangGraph, and RAG pipelines kept honest by deterministic rules, fallbacks and audit trails.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#projects">View projects</a>
+            <a class="btn" href="assets/docs/Pogula_Abhinav_Resume.pdf" target="_blank" rel="noopener">View résumé</a>
+            <a class="btn" href="https://github.com/Abhinav-Pogula" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/abhinav-pogula-44bb92381" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <p class="watch-hint" aria-hidden="true"><span></span>Move your cursor — he's watching</p>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="chapter" id="about" aria-labelledby="about-h">
+      <div class="bg" aria-hidden="true">
+        <img src="assets/images/backgrounds/about.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="inner">
+        <p class="label">FILE 01 — THE MAN</p>
+        <h2 id="about-h">About me</h2>
+
+        <div class="two-col about-grid">
+          <div class="panel reveal prose">
+            <p>I'm pursuing a B.Sc. in Computer Science from BITS Pilani through NxtWave Institute of Advanced Technologies (NIAT), Hyderabad, looking for a Backend or AI Engineering internship. I work mainly in Python, building FastAPI services on PostgreSQL and LLM applications with LangChain and LangGraph: multi-agent workflows, multimodal agents and real-time streaming with Server-Sent Events.</p>
+            <p>What I care about most is making AI systems reliable. Prices and eligibility are decided by deterministic rules rather than the model, and every system has self-correction loops, model fallbacks and audit trails. I wrote 81 pytest tests for a payments backend, including mutation testing.</p>
+          </div>
+
+          <aside class="panel reveal filecard" aria-label="Quick facts">
+            <figure class="photo photo-portrait">
+              <img src="assets/images/photos/presenting.webp" alt="Pogula Abhinav presenting to a classroom audience" loading="lazy" decoding="async" width="963" height="722">
+              <figcaption>On stage, presenting at NIAT</figcaption>
+            </figure>
+            <p class="label">Subject particulars</p>
+            <dl>
+              <div><dt>Based in</dt><dd>Hyderabad, India</dd></div>
+              <div><dt>Studying</dt><dd>B.Sc. Computer Science, BITS Pilani via NIAT (2025 – present)</dd></div>
+              <div><dt>Looking for</dt><dd>Backend / AI Engineering internship</dd></div>
+              <div><dt>Speciality</dt><dd>Reliable LLM systems</dd></div>
+              <div><dt>Also</dt><dd>President, Media Council, NIAT</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Skills ============
+         .wide / .half control how many grid columns a panel spans (see sections.css). -->
+    <section class="chapter" id="skills" aria-labelledby="skills-h">
+      <div class="bg" aria-hidden="true">
+        <img src="assets/images/backgrounds/skills.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="inner">
+        <p class="label">FILE 02 — THE ARSENAL</p>
+        <h2 id="skills-h">Technical skills</h2>
+
+        <div class="skills-grid">
+          <div class="panel reveal wide">
+            <h3>AI / ML</h3>
+            <ul class="chips">
+              <li>LangGraph</li><li>LangChain</li><li>RAG</li><li>Multi-Agent Systems</li>
+              <li>LLM Integration (Gemini, OpenAI, Groq, Ollama)</li>
+              <li>Multimodal AI (vision, speech-to-text, document extraction)</li>
+              <li>Whisper</li><li>Vector Databases (FAISS, Chroma)</li><li>Embeddings</li>
+              <li>Structured Outputs</li><li>Prompt Injection Defense</li>
+            </ul>
+          </div>
+          <div class="panel reveal">
+            <h3>Languages</h3>
+            <ul class="chips"><li>Python</li><li>JavaScript</li><li>SQL</li></ul>
+          </div>
+          <div class="panel reveal wide">
+            <h3>Backend (Python)</h3>
+            <ul class="chips">
+              <li>FastAPI</li><li>Flask</li><li>Pydantic</li><li>SQLAlchemy</li><li>Async Python (asyncio)</li>
+              <li>REST API Design</li><li>Server-Sent Events</li><li>JWT Authentication</li><li>RBAC</li>
+              <li>Rule/Policy Engines</li><li>OOP</li>
+            </ul>
+          </div>
+          <div class="panel reveal">
+            <h3>Python libraries</h3>
+            <ul class="chips"><li>NumPy</li><li>Pandas</li><li>pytest</li><li>PyGithub</li></ul>
+          </div>
+          <div class="panel reveal">
+            <h3>JavaScript stack</h3>
+            <ul class="chips"><li>Node.js</li><li>React</li></ul>
+          </div>
+          <div class="panel reveal half">
+            <h3>Databases</h3>
+            <ul class="chips"><li>PostgreSQL</li><li>Supabase (Auth, Storage, Row Level Security)</li><li>MongoDB</li><li>SQLite</li></ul>
+          </div>
+          <div class="panel reveal half">
+            <h3>Tools &amp; concepts</h3>
+            <ul class="chips">
+              <li>Git</li><li>GitHub</li><li>Docker</li><li>Postman</li><li>Render</li>
+              <li>Mutation Testing</li><li>Data Structures &amp; Algorithms</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Projects (intro) ============ -->
+    <section class="chapter chapter-short" id="projects" aria-labelledby="projects-h">
+      <div class="bg" aria-hidden="true">
+        <img src="assets/images/backgrounds/projects.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="inner">
+        <p class="label">FILE 03 — THE JOBS</p>
+        <h2 id="projects-h">Projects</h2>
+        <p class="lede">Three builds where the AI does the talking and the rules do the deciding.</p>
+      </div>
+    </section>
+
+    <!-- ============ Project 1: ClaimKaro ============
+         data-nav="projects" keeps the "Projects" nav link highlighted
+         while scrolling through each case file (js/modules/active-nav.js). -->
+    <section class="chapter casefile" id="claimkaro" data-nav="projects" aria-labelledby="ck-h">
+      <div class="bg" aria-hidden="true">
+        <img src="assets/images/backgrounds/claimkaro.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="inner">
+        <article class="panel panel-lg reveal">
+          <p class="label">CASE FILE 1 OF 3</p>
+          <div class="case-head">
+            <span class="stamp">NIAT HACKATHON 2026</span>
+            <h3 id="ck-h">ClaimKaro — Multimodal AI Consumer-Claims Agent</h3>
+            <p class="pitch">An AI agent that turns a defect photo, a voice note and an invoice into one verified consumer claim.</p>
+          </div>
+
+          <!-- Pipeline diagram built from list items; arrows are drawn in CSS (components.css → "Flow diagram") -->
+          <figure class="flow-wrap">
+            <figcaption class="label">How it works</figcaption>
+            <ol class="flow">
+              <li class="node node-stack">
+                <span>Defect photo <small>Gemini vision</small></span>
+                <span class="plus" aria-hidden="true">+</span>
+                <span>Voice note, Hindi/English <small>Groq Whisper</small></span>
+                <span class="plus" aria-hidden="true">+</span>
+                <span>Invoice PDF</span>
+              </li>
+              <li class="arrow" aria-hidden="true"></li>
+              <li class="node">Fused case file</li>
+              <li class="arrow" aria-hidden="true"></li>
+              <li class="node">Policy rules <small>Python</small></li>
+              <li class="arrow" aria-hidden="true"></li>
+              <li class="node">LLM contradiction check</li>
+              <li class="arrow" aria-hidden="true"></li>
+              <li class="node">Human approval</li>
+              <li class="arrow" aria-hidden="true"></li>
+              <li class="node node-end">Email + PDF</li>
+            </ol>
+          </figure>
+
+          <div class="case-body">
+            <div>
+              <h4>What I built</h4>
+              <ul class="bullets">
+                <li>A multimodal agent that extracts structured data from a defect photo (Gemini vision with bounding boxes), a voice note (Groq Whisper) and an invoice PDF in parallel, then fuses them into one case file with a source and confidence score for every field.</li>
+                <li>Deterministic eligibility: return-window and warranty checks run as Python rules against a policy store. The LLM only flags contradictions in the evidence (for example, the invoice colour versus the photo).</li>
+                <li>A model router with timeouts, retries and cross-provider fallback between Gemini and Groq, which kept the pipeline running through API overload (503) errors during live testing.</li>
+                <li>A live agent timeline streamed over SSE, with background jobs that survive client disconnects, human-in-the-loop approval, row-level security, email dispatch and PDF generation. Deployed on Render.</li>
+              </ul>
+            </div>
+            <div class="case-side">
+              <div class="stats">
+                <div class="stat"><span class="stat-n">3 inputs</span><span class="stat-c">photo, voice and invoice, processed in parallel</span></div>
+                <div class="stat"><span class="stat-n">2 providers</span><span class="stat-c">Gemini and Groq with automatic fallback</span></div>
+              </div>
+              <ul class="chips" aria-label="Tech">
+                <li>Python</li><li>FastAPI</li><li>Supabase (PostgreSQL)</li><li>Google Gemini</li>
+                <li>Groq Whisper</li><li>Server-Sent Events</li><li>Render</li>
+              </ul>
+              <!-- TODO: add links when ready
+              <div class="btn-row">
+                <a class="btn btn-primary" href="" target="_blank" rel="noopener">Live demo</a>
+                <a class="btn" href="" target="_blank" rel="noopener">GitHub</a>
+              </div> -->
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Project 2: Mandate ============ -->
+    <section class="chapter casefile" id="mandate" data-nav="projects" aria-labelledby="md-h">
+      <div class="bg" aria-hidden="true">
+        <img src="assets/images/backgrounds/mandate.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="inner">
+        <article class="panel panel-lg reveal">
+          <p class="label">CASE FILE 2 OF 3</p>
+          <div class="case-head">
+            <span class="stamp">RAZORPAY AI BUILDATHON</span>
+            <h3 id="md-h">Mandate — AI Buyer-Agent Commerce Gateway</h3>
+            <p class="pitch">A negotiation backend where the AI picks a strategy but never touches the price.</p>
+          </div>
+
+          <figure class="flow-wrap">
+            <figcaption class="label">How it works</figcaption>
+            <ol class="flow">
+              <li class="node">Buyer agent</li>
+              <li class="arrow" aria-hidden="true"></li>
+              <li class="node">LLM picks 1 of 5 strategies</li>
+              <li class="arrow" aria-hidden="true"></li>
+              <li class="node">Deterministic pricing engine</li>
+              <li class="arrow" aria-hidden="true"></li>
+              <li class="node">Dual-gate authorization</li>
+              <li class="arrow" aria-hidden="true"></li>
+              <li class="node">Razorpay Orders API</li>
+              <li class="arrow" aria-hidden="true"></li>
+              <li class="node node-end">Hash-chained audit ledger</li>
+            </ol>
+          </figure>
+
+          <div class="case-body">
+            <div>
+              <h4>What I built</h4>
+              <ul class="bullets">
+                <li>A policy-gated negotiation backend where the LLM can only choose from a five-value strategy enum, and a deterministic engine computes every price. Result: zero discount leakage across five prompt-injection tests.</li>
+                <li>A RAG pipeline with LangChain and an embedded vector database that retrieves merchant policy and past session context using cosine-similarity thresholds.</li>
+                <li>Dual-gate authorization (HMAC-signed buyer delegation plus merchant pricing bounds) and a hash-chained audit ledger that makes tampering with past entries detectable.</li>
+                <li>Idempotent payment reconciliation against Razorpay's Orders API, eliminating double charges on lost or timed-out responses.</li>
+              </ul>
+            </div>
+            <div class="case-side">
+              <div class="stats">
+                <div class="stat"><span class="stat-n">81</span><span class="stat-c">pytest tests, 92–100% coverage on money-moving modules</span></div>
+                <div class="stat"><span class="stat-n">0</span><span class="stat-c">discount leakage across 5 prompt-injection tests</span></div>
+              </div>
+              <p class="stat-note">Mutation testing exposed a budget-check bug that full coverage had missed.</p>
+              <ul class="chips" aria-label="Tech">
+                <li>Python</li><li>FastAPI</li><li>LangChain</li><li>RAG</li><li>Vector DB</li>
+                <li>Ollama</li><li>Razorpay API</li><li>pytest</li>
+              </ul>
+              <!-- TODO: add links when ready
+              <div class="btn-row">
+                <a class="btn btn-primary" href="" target="_blank" rel="noopener">Live demo</a>
+                <a class="btn" href="" target="_blank" rel="noopener">GitHub</a>
+              </div> -->
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Project 3: PatchPilot ============ -->
+    <section class="chapter casefile" id="patchpilot" data-nav="projects" aria-labelledby="pp-h">
+      <div class="bg" aria-hidden="true">
+        <img src="assets/images/backgrounds/patchpilot.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="inner">
+        <article class="panel panel-lg reveal">
+          <p class="label">CASE FILE 3 OF 3</p>
+          <div class="case-head">
+            <span class="stamp">PERSONAL PROJECT</span>
+            <h3 id="pp-h">PatchPilot — Multi-Agent GitHub Bug-Fixing System</h3>
+            <p class="pitch">Point it at a GitHub issue, and three AI agents find the bug, fix it, test the fix and open a pull request.</p>
+          </div>
+
+          <figure class="flow-wrap">
+            <figcaption class="label">How it works</figcaption>
+            <ol class="flow">
+              <li class="node">GitHub issue <small>webhook</small></li>
+              <li class="arrow" aria-hidden="true"></li>
+              <li class="node">Researcher agent</li>
+              <li class="arrow" aria-hidden="true"></li>
+              <!-- The Coder → Sandbox pair is wrapped so a dashed "retry" loop can be drawn under it -->
+              <li class="loop">
+                <span class="node">Coder agent</span>
+                <span class="arrow" aria-hidden="true"></span>
+                <span class="node">Docker sandbox <small>ruff + pytest</small></span>
+                <span class="retry"><span>retry on failure</span></span>
+              </li>
+              <li class="arrow" aria-hidden="true"></li>
+              <li class="node">Reviewer agent</li>
+              <li class="arrow" aria-hidden="true"></li>
+              <li class="node node-end">Pull request</li>
+            </ol>
+          </figure>
+
+          <div class="case-body">
+            <div>
+              <h4>What I built</h4>
+              <ul class="bullets">
+                <li>A LangGraph multi-agent workflow (Researcher, Coder and Reviewer) that reads a GitHub issue, locates the faulty code and writes the fix as targeted search-and-replace edits instead of full-file rewrites.</li>
+                <li>Hybrid code retrieval: syntax-aware chunking with LangChain language splitters, FAISS vector search combined with BM25 keyword search, and file-path and line-range metadata for precise context.</li>
+                <li>A self-correction loop: every patch is applied in a Docker sandbox and verified with ruff and pytest, and failures go back to the Coder agent with a capped retry limit.</li>
+                <li>A FastAPI webhook with HMAC signature verification and background tasks. PyGithub creates a branch, commits the fix and opens a pull request with the root cause and test results for human review.</li>
+              </ul>
+            </div>
+            <div class="case-side">
+              <div class="stats">
+                <div class="stat"><span class="stat-n">3 agents</span><span class="stat-c">Researcher, Coder, Reviewer</span></div>
+                <div class="stat"><span class="stat-n">2-way search</span><span class="stat-c">FAISS vectors + BM25 keywords</span></div>
+              </div>
+              <ul class="chips" aria-label="Tech">
+                <li>Python</li><li>LangGraph</li><li>LangChain</li><li>RAG</li><li>FAISS</li>
+                <li>FastAPI</li><li>PyGithub</li><li>Docker</li><li>Groq API</li><li>pytest</li>
+              </ul>
+              <!-- TODO: add links when ready
+              <div class="btn-row">
+                <a class="btn btn-primary" href="" target="_blank" rel="noopener">Live demo</a>
+                <a class="btn" href="" target="_blank" rel="noopener">GitHub</a>
+              </div> -->
+            </div>
+          </div>
+        </article>
+
+        <!-- Smaller projects -->
+        <div class="more">
+          <h3 class="more-h">More work</h3>
+          <div class="more-grid">
+            <div class="panel reveal">
+              <span class="stamp">IN PROGRESS</span>
+              <h4>EV</h4>
+              <p>A personal AI operating system that combines voice, memory, vision, reasoning and computer automation. Built with Python, FastAPI, PostgreSQL, LangGraph and multimodal AI.</p>
+              <div class="btn-row">
+                <a class="btn btn-sm" href="https://github.com/Abhinav-Pogula/ABHINAV-E.V." target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+            <div class="panel reveal">
+              <h4>REDLINE</h4>
+              <p>A private, on-device AI work memory that listens to meetings, remembers decisions and constraints, and flags with evidence when a new decision contradicts an old one. Built in Next.js and TypeScript with a deterministic conflict engine.</p>
+              <div class="btn-row">
+                <a class="btn btn-sm" href="https://github.com/Abhinav-Pogula/REDLINE" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Hackathons ============ -->
+    <section class="chapter chapter-mid" id="record" aria-labelledby="record-h">
+      <div class="bg" aria-hidden="true">
+        <img src="assets/images/backgrounds/hackathons.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="inner">
+        <p class="label">FILE 04 — THE RECORD</p>
+        <h2 id="record-h">Hackathons</h2>
+        <div class="panel reveal record-panel">
+          <ol class="timeline">
+            <li><p class="tl-event">NIAT Hackathon 2026</p><p><strong>ClaimKaro</strong>, a multimodal consumer-claims agent</p></li>
+            <li><p class="tl-event">Razorpay AI Buildathon</p><p><strong>Mandate</strong>, an AI buyer-agent commerce gateway</p></li>
+            <li><p class="tl-event">CMR Hackfest 4.0</p><p><span class="tl-badge">Finalist</span></p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Leadership ============ -->
+    <section class="chapter" id="leadership" aria-labelledby="lead-h">
+      <div class="bg" aria-hidden="true">
+        <img src="assets/images/backgrounds/leadership.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="inner">
+        <p class="label">FILE 05 — THE COUNCIL</p>
+        <h2 id="lead-h">Leadership &amp; experience</h2>
+        <div class="panel panel-lg reveal lead-panel">
+          <figure class="photo">
+            <img src="assets/images/photos/podcast.webp" alt="Pogula Abhinav speaking into a microphone while hosting the podcast" loading="lazy" decoding="async" width="1280" height="853">
+            <figcaption>On the mic, hosting the podcast with Ankur Agrawal</figcaption>
+          </figure>
+          <div class="lead-body">
+            <span class="stamp">2024 – PRESENT</span>
+            <h3>President, Media Council</h3>
+            <p class="muted">NxtWave Institute of Advanced Technologies, BITS Campus, Chevella</p>
+            <ul class="bullets">
+              <li>Led all media production for NIAT's flagship event, STARLIT, and set content strategy across social platforms.</li>
+              <li>Hosted and produced a podcast with Ankur Agrawal, Microsoft Azure Technical Head, coordinating a cross-functional team on timelines and quality.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Education ============ -->
+    <section class="chapter" id="education" aria-labelledby="edu-h">
+      <div class="bg" aria-hidden="true">
+        <img src="assets/images/backgrounds/education.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="inner">
+        <p class="label">FILE 06 — SCHOOLING</p>
+        <h2 id="edu-h">Education</h2>
+        <div class="two-col even">
+          <div class="panel reveal edu">
+            <p class="edu-date">Aug 2025 – present</p>
+            <h3>B.Sc. in Computer Science</h3>
+            <p>BITS Pilani, through NxtWave Institute of Advanced Technologies (NIAT), Hyderabad</p>
+          </div>
+          <div class="panel reveal edu">
+            <p class="edu-date">Jun 2023 – Jan 2025</p>
+            <h3>Higher Secondary Education (MPC)</h3>
+            <p>Nine Education IIT Academy, Hyderabad</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="chapter" id="contact" aria-labelledby="contact-h">
+      <div class="bg" aria-hidden="true">
+        <img src="assets/images/backgrounds/contact.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="inner">
+        <p class="label">FILE 07 — FIND HIM</p>
+        <div class="two-col contact-grid">
+          <div>
+            <h2 id="contact-h" class="talk">LET'S <span>TALK.</span></h2>
+            <p class="lede">Looking for a Backend or AI Engineering internship. Email is the fastest way to reach me.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="assets/docs/Pogula_Abhinav_Resume.pdf" target="_blank" rel="noopener">View résumé</a>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <dl class="contact-rows">
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a id="email-link" href="mailto:aryandhillu8@gmail.com">aryandhillu8@gmail.com</a>
+                  <!-- Copies the address to the clipboard (js/modules/copy-email.js) -->
+                  <button class="btn btn-sm copy-btn" type="button" data-copy="aryandhillu8@gmail.com">Copy email</button>
+                </dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd><a href="tel:+917416519774">+91 74165 19774</a></dd>
+              </div>
+              <div>
+                <dt>LinkedIn</dt>
+                <dd><a href="https://www.linkedin.com/in/abhinav-pogula-44bb92381" target="_blank" rel="noopener">linkedin.com/in/abhinav-pogula-44bb92381</a></dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd><a href="https://github.com/Abhinav-Pogula" target="_blank" rel="noopener">github.com/Abhinav-Pogula</a></dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd>Hyderabad, India</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-sign">By order of Pogula Abhinav.</p>
+    <ul class="footer-links">
+      <li><a href="https://github.com/Abhinav-Pogula" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/abhinav-pogula-44bb92381" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="mailto:aryandhillu8@gmail.com">Email</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 · Built with HTML, CSS and JavaScript</p>
+  </footer>
+</body>
+</html>
